@@ -144,45 +144,128 @@ This wiki is designed to be a comprehensive resource for developers working with
 
 ### Example of a stage :
 
-const PortraitContainer = await **$1S.import**("PortraitContainer", "../container/portrait.js");
+     const PortraitContainer = await $1S.import("PortraitContainer", "../container/portrait.js");
 
-class Start extends $$1S.Renderer.Type.Stage {
+     class Start extends $1S.Renderer.Type.Stage {
 
-     onInit(properties) {
-          //creates a portrait 16:9 container we use to control out view port aspect ratio with
-          this.container = new PortraitContainer({ parent: this });
-          this.registerProp(this.container, {}, 10000);
+          onInit(properties) {
+               this.splash == null;
 
-          //more code goes here****
+               //loads a splash image
+               this.loadSplash();
+
+               //creates a portrait 16:9 container we use to control out view port aspect ratio with
+               this.container = new PortraitContainer({ parent: this });
+               this.registerProp(this.container, {}, 10000);
+
+               const AnchorTransform = $1S.Renderer.Type.Render2D.Transform.AnchorTransform;
+               const AnchorType = $1S.Renderer.Type.Render2D.Transform.AnchorType;
+
+               //anchor our logo to the top of the screen
+               this.container.registerProp(new AnchorTransform(this.container,
+                    new $1S.Renderer.Type.Render2D.Sprite({ imageName: "logo", alignment: $1S.Renderer.Type.Render2D.AlignOn.Center }),
+                    {
+                         keepAspectRatio: true,
+
+                         anchorLeft: AnchorType.Relative,
+                         anchorLeftValue: 10,
+
+                         anchorRight: AnchorType.Relative,
+                         anchorRightValue: 10,
+
+                         anchorTop: AnchorType.Absolute,
+                         anchorTopValue: 50
+
+                    }), {}, 10000);
+
+          }
+
+          //fires when the stage this is on is shown
+          onShowStage(properties) {
+          }
+
+          //fires when the stage this is on is hidden
+          onShowStage(properties) {
+          }
+
+          //runs every clock tick
+          onTick(timeStamp, deltaTime) {
+          }
+
+          //draws our page onto its local canvas context
+          onDraw(context) {
+               context.clearRect(0, 0, this.width, this.height);
+
+               context.fillStyle = 'white';
+               context.fillRect(0, 0, this.width, this.height);
+
+               this.splash.draw(context);
+          }
+
+          onResize() {
+               this.loadSplash();
+          }
+
+          onDestroy() {
+
+          }
+
+          //loads our spash graphic from the asset manager
+          loadSplash() {
+               var splash = $1S.Assets.getImage("splash");
+
+               const splashCanvas = splash.Canvas;
+               const scaleX = this.width / splashCanvas.width;
+               const scaleY = this.height / splashCanvas.height;
+               const scale = Math.max(scaleX, scaleY);
+               const offsetX = (this.width - splashCanvas.width * scale) / 2;
+               const offsetY = (this.height - splashCanvas.height * scale) / 2;
+
+               this.splash = {
+                    image: splash,
+                    canvas: splashCanvas,
+                    scale: scale,
+                    offsetX: offsetX,
+                    offsetY: offsetY,
+                    draw: function (context) {
+                         context.drawImage(
+                              this.canvas,
+                              0,
+                              0,
+                              this.canvas.width,
+                              this.canvas.height,
+                              this.offsetX,
+                              this.offsetY,
+                              this.canvas.width * this.scale,
+                              this.canvas.height * this.scale
+                         )
+                    }
+               }
+          }
+
      }
 
-     //fires when the stage this is on is shown
-     onShowStage(properties) {
-     }
-
-     //fires when the stage this is on is hidden
-     onShowStage(properties) {
-     }
-
-     //runs every clock tick
-     onTick(timeStamp, deltaTime) {
-     }
-
-     //draws our page onto its local canvas context
-     onDraw(context) {
-     }
-
-     onResize(w, h) {
-     }
-
-     onDestroy() {
-     }
-
-}
-
-**$1S.registerType**(Start, "Start");
+     $1S.registerType(Start, "Start");
 
 
 ***
+
+The code is defining a class called "Start" that extends $1S.Renderer.Type.Stage. The class imports a stage prop called "PortraitContainer" from another js file, and has several methods including onInit, onShowStage, onTick, onDraw, onResize, and onDestroy.
+
+The onInit method initializes the stage by loading a splash image and creating a PortraitContainer that controls the aspect ratio of the view port. It also registers a sprite containing a logo image to the top of the screen.
+
+The onShowStage method and onShowStage method are empty and do not perform any actions.
+
+The onTick method runs every clock tick and is currently empty.
+
+The onDraw method draws the stage's background color (white) and the splash image on the canvas context.
+
+The onResize method is called when the stage is resized and reloads the splash image accordingly.
+
+The onDestroy method is empty and does not perform any actions.
+
+The loadSplash method loads the splash graphic from the asset manager and scales it to fit the stage's dimensions. It then draws the scaled image on the canvas context.
+
+Lastly, the code registers the Start class with the $1S framework using $1S.registerType().
 
 A stage class in OneSparkJs is responsible for rendering visual elements in the game. It is like a screen that can be turned on and off or swapped with other stages. Stages contain all the visual elements of a game, such as UI and game objects. To use a stage, it must first be registered with the engine. The first line of the code imports a stage prop class from another JavaScript file, which is then registered with this stage.
