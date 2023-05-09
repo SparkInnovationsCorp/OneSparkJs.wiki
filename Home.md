@@ -16,6 +16,7 @@ This wiki is designed to be a comprehensive resource for developers working with
 * **$1S.Physics.Motion**: Defines different types of motion modifiers that can be applied to simulate various physical phenomena in an application or game.
 * **$1S.Physics.Collisions**: Defines collision modifiers and methods for creating collision border boxes and hexagons.
 * **$1S.Physics.Spacial**: Provides methods for performing spacial calculations related to physics.
+* **$1S.Renderer**: Render engine methods and objects.
 * **$1S.UI**: Defines different types of UI components, animation modifiers, and UI controls.
 
 ## Root Endpoints
