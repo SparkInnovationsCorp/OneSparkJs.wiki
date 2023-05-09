@@ -6,7 +6,7 @@ This wiki is designed to be a comprehensive resource for developers working with
 
 ## Namespaces
 
-* **$1S.Application**: Provides methods for loading and starting applications, manipulating clocks, and registering extensions.
+* **[$1S.Application](/SparkInnovationsCorp/OneSparkJs/wiki/$1S.Application)**: Provides methods for loading and starting applications, manipulating clocks, and registering extensions.
 * **$1S.Assets**: Provides methods for loading audio files, images, sprite loops, and tilesets.
 * **$1S.Helper**: Provides a method for generating unique IDs.
 * **$1S.Audio**: Provides methods for preloading, playing, and stopping audio files and elements.
