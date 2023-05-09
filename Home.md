@@ -1,10 +1,10 @@
-Welcome to the OneSparkJs JavaScript game engine wiki! OneSparkJs is a powerful and flexible game engine that enables developers to create 2D games and applications using HTML5, CSS3, and JavaScript. With OneSparkJs, you can leverage the latest web technologies to build immersive games and applications that can be played on desktop and mobile devices alike.
+Welcome to the OneSparkJs JavaScript game engine wiki! OneSparkJs is a powerful and flexible game engine that enables developers to create 2D games and applications using HTML5 Canvas and JavaScript. With OneSparkJs, you can leverage the latest web technologies to build immersive games and applications that can be played on desktop and mobile devices alike.
 
 OneSparkJs provides a wide range of features and capabilities, including physics simulations, audio playback, user interface components, and more. The engine is designed to be easy to use and extend, with a clean and intuitive API that enables developers to quickly get up and running with their projects. Whether you're a beginner or an experienced developer, OneSparkJs provides the tools you need to create high-quality games and applications that engage and delight users.
 
 This wiki is designed to be a comprehensive resource for developers working with the OneSparkJs game engine. Here you'll find detailed documentation on the API functions and types provided by the engine, as well as tips and tricks for building great games and applications. We hope you find this wiki helpful, and we look forward to seeing what you create with OneSparkJs!
 
-## Namespaces
+## $1S Root Namespace
 
 * **[$1S.Application](/SparkInnovationsCorp/OneSparkJs/wiki/$1S.Application)**: Provides methods for loading and starting applications, manipulating clocks, and registering extensions.
 * **$1S.Assets**: Provides methods for loading audio files, images, sprite loops, and tilesets.
@@ -14,11 +14,6 @@ This wiki is designed to be a comprehensive resource for developers working with
 * **$1S.Physics**: Physics engine, collisions, modifiers.
 * **[$1S.Renderer](/SparkInnovationsCorp/OneSparkJs/wiki/$1S.Renderer)**: Render engine methods and objects.
 * **$1S.UI**: Defines different types of UI components, animation modifiers, and UI controls.
-
-## Root Endpoints
-
-These endpoints are related to managing external JavaScript classes and resources in a game project. They allow developers to load and manage dependencies and custom types in a OneSparkJs application, providing a flexible and efficient way to structure and organize their code.
-
 * **$1S.import(alias, file, parent = null):** Loads a single JavaScript file and returns a Promise that resolves to the custom type registered under the given alias.
 * **$1S.include(files, parent = null, callback = null):** Loads one or more JavaScript files and executes them. It accepts the names of the files to load, the name of a parent file (if any), and an optional callback function to be called when all files have been loaded or if an error occurs during loading.
 * **$1S.registerType(type, alias)**: Registers a custom type under a given alias.
@@ -26,6 +21,125 @@ These endpoints are related to managing external JavaScript classes and resource
 * **$1S.getTypeAsync(alias)**: Returns a Promise that resolves to the custom type registered under the given alias.
 
 ***
+
+## Complete Public API (To be documented)
+
+     global.$1S = {
+          Application: {
+               ExtensionType: OneSparkJs.Application.ExtensionType,
+               load: OneSparkJs.Application.load,
+               start: OneSparkJs.Application.start,
+               startClock: OneSparkJs.Application.startClock,
+               stopClock: OneSparkJs.Application.stopClock,
+               get: OneSparkJs.Application.get,
+               registerExtension: OneSparkJs.Application.registerExtension
+          },
+          Assets: {
+               getAudio: OneSparkJs.Assets.Ext.getAudio,
+               getImage: OneSparkJs.Assets.Ext.getImage,
+               getSpriteLoop: OneSparkJs.Assets.Ext.getSpriteLoop,
+               getTileset: OneSparkJs.Assets.Ext.getTileset
+          },
+          Audio: {
+               preload: OneSparkJs.Audio.Ext.preloadAudio,
+               play: OneSparkJs.Audio.Ext.playAudio,
+               stop: OneSparkJs.Audio.Ext.stopAudio,
+               stopAll: OneSparkJs.Audio.Ext.stopAllAudios
+          },
+          Helper: {
+               newId: OneSparkJs.Helper.newId,
+          },
+          IO: {
+               Input: {
+                    EventType: OneSparkJs.InputEventTypes,
+                    attach: OneSparkJs.Inputs.Ext.attach,
+                    release: OneSparkJs.Inputs.Ext.release,
+                    clear: OneSparkJs.Inputs.Ext.clear
+               },
+               loadJSON: OneSparkJs.IO.loadJSON,
+          },
+          Physics: {
+               Type: {
+                    PhysicsBound: OneSparkJs.Physics.PhysicsBound
+               },
+               Motion: {
+                    Thrust: OneSparkJs.Physics.ThrustModifer,
+                    Friction: OneSparkJs.Physics.FrictionModifier,
+                    EnvironmentalGravity: OneSparkJs.Physics.EnvironmentalGravityModifier,
+                    GravitationalAttraction: OneSparkJs.Physics.GravitationalAttractionModifier,
+                    Bounce: OneSparkJs.Physics.BounceModifier,
+                    WrapAround: OneSparkJs.Physics.WrapAroundModifier,
+                    RotateTowardsVector: OneSparkJs.Physics.RotateTowardsVectorModifier
+               },
+               Collisions: {
+                    Modifiers: {
+                         Bounce: OneSparkJs.Physics.BounceCollision
+                    },
+                    createBox: OneSparkJs.Physics.Ext.createCollisionBorderBox,
+                    createHexagon: OneSparkJs.Physics.Ext.createCollisionBorderHexagon,
+                    getAbsoluteBorder: OneSparkJs.Physics.Ext.getAbsoluteBorder
+               },
+               Spacial: {
+                    doPolygonsIntersect: OneSparkJs.Physics.Ext.doPolygonsIntersect,
+                    doLinesIntersect: OneSparkJs.Physics.Ext.doLinesIntersect,
+                    isPointInsidePolygon: OneSparkJs.Physics.Ext.doPolygonsOverlap
+               }
+          },
+          Renderer: {
+               Type: {
+                    Vertex: OneSparkJs.Renderer.Vertex,
+                    SortBy: OneSparkJs.Renderer.SortByEnum,
+                    Stage: OneSparkJs.Renderer.StageType,
+                    Render2D: {
+                         AlignOn: OneSparkJs.Renderer2D.AlignOnEnum,
+                         Orientation: OneSparkJs.Renderer2D.Orientation,
+                         Prop: OneSparkJs.Renderer2D.StagePropType,
+                         Sprite: OneSparkJs.Renderer2D.SpritePropType,
+                         Tileset: OneSparkJs.Renderer2D.TilesetPropType,
+                         Transform: {
+                              TransformType: OneSparkJs.Renderer2DTransform.TransformType,
+                              AnchorType: OneSparkJs.Renderer2DTransform.AnchorTypeEnum,
+                              AnchorTransform: OneSparkJs.Renderer2DTransform.AnchorTransformType
+                         }
+                    },
+               },
+               Canvas: {
+                    setState: OneSparkJs.Canvas.setState,
+                    getState: OneSparkJs.Canvas.getState,
+                    getContext: OneSparkJs.Canvas.getContext,
+                    getSize: OneSparkJs.Canvas.getSize,
+                    getStyle: OneSparkJs.Canvas.getStyle,
+                    publish: OneSparkJs.Canvas.publish,
+                    setFullScreen: OneSparkJs.Canvas.setFullScreen
+               },
+               register: OneSparkJs.Renderer.Ext.register,
+               render: OneSparkJs.Renderer.Ext.render,
+               destroy: OneSparkJs.Renderer.Ext.destroy,
+               get: OneSparkJs.Renderer.Ext.get,
+               getActiveName: OneSparkJs.Renderer.Ext.getActiveName,
+               switchTo: OneSparkJs.Renderer.Ext.switchTo
+          },
+          UI: {
+               UiType: OneSparkJs.UI.UiType,
+               Animate: {
+                    moveTo: OneSparkJs.UI.MoveToModifer,
+                    fade: OneSparkJs.UI.FadeModifer
+               },
+               Controls: {
+                    TextBox: OneSparkJs.UI.TextBoxControl,
+                    Button: OneSparkJs.UI.ButtonControl,
+                    Label: OneSparkJs.UI.LabelControl
+               }
+          },
+          import: OneSparkJs.Module.importType,
+          include: OneSparkJs.Module.include,
+          registerType: OneSparkJs.Module.registerType,
+          getType: OneSparkJs.Module.getType,
+          getTypeAsync: OneSparkJs.Module.getTypeAsync
+     };
+
+***
+
 
 ### Example of a stage :
 
