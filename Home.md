@@ -12,7 +12,7 @@ This wiki is designed to be a comprehensive resource for developers working with
 * **$1S.Audio**: Provides methods for preloading, playing, and stopping audio files and elements.
 * **$1S.IO**: Provides methods for attaching and releasing event listeners for input devices, such as keyboards and mice.
 * **$1S.Physics**: Physics engine, collisions, modifiers.
-* **$1S.Renderer**: Render engine methods and objects.
+* **[$1S.Renderer](/SparkInnovationsCorp/OneSparkJs/wiki/$1S.Renderer)**: Render engine methods and objects.
 * **$1S.UI**: Defines different types of UI components, animation modifiers, and UI controls.
 
 ## Root Endpoints
