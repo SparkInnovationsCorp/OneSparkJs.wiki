@@ -22,7 +22,7 @@ This wiki is designed to be a comprehensive resource for developers working with
 
 These endpoints are related to managing external JavaScript classes and resources in a game project. They allow developers to load and manage dependencies and custom types in a OneSparkJs application, providing a flexible and efficient way to structure and organize their code.
 
-* **$1S.importType(alias, file, parent = null):** Loads a single JavaScript file and returns a Promise that resolves to the custom type registered under the given alias.
+* **$1S.import(alias, file, parent = null):** Loads a single JavaScript file and returns a Promise that resolves to the custom type registered under the given alias.
 * **$1S.include(files, parent = null, callback = null):** Loads one or more JavaScript files and executes them. It accepts the names of the files to load, the name of a parent file (if any), and an optional callback function to be called when all files have been loaded or if an error occurs during loading.
 * **$1S.registerType(type, alias)**: Registers a custom type under a given alias.
 * **$1S.getType(alias)**: Returns the custom type registered under the given alias.
