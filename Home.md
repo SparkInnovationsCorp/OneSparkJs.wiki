@@ -8,14 +8,10 @@ This wiki is designed to be a comprehensive resource for developers working with
 
 * **[$1S.Application](/SparkInnovationsCorp/OneSparkJs/wiki/$1S.Application)**: Provides methods for loading and starting applications, manipulating clocks, and registering extensions.
 * **$1S.Assets**: Provides methods for loading audio files, images, sprite loops, and tilesets.
-* **$1S.Helper**: Provides a method for generating unique IDs.
+* **$1S.Helper**: Provides a method for generating unique IDs and other common functions.
 * **$1S.Audio**: Provides methods for preloading, playing, and stopping audio files and elements.
-* **$1S.IO.Input**: Provides methods for attaching and releasing event listeners for input devices, such as keyboards and mice.
-* **$1S.IO**: Provides a method for loading JSON files.
-* **$1S.Physics.Type**: Defines a bounding box or other shape used in physics calculations.
-* **$1S.Physics.Motion**: Defines different types of motion modifiers that can be applied to simulate various physical phenomena in an application or game.
-* **$1S.Physics.Collisions**: Defines collision modifiers and methods for creating collision border boxes and hexagons.
-* **$1S.Physics.Spacial**: Provides methods for performing spacial calculations related to physics.
+* **$1S.IO**: Provides methods for attaching and releasing event listeners for input devices, such as keyboards and mice.
+* **$1S.Physics**: Physics engine, collisions, modifiers.
 * **$1S.Renderer**: Render engine methods and objects.
 * **$1S.UI**: Defines different types of UI components, animation modifiers, and UI controls.
 
